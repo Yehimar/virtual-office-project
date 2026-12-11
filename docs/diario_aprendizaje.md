@@ -19,3 +19,19 @@ Bitácora técnica personal para registrar avances, conceptos aprendidos, errore
 
 ### Siguiente paso (Día 2)
 - Arrancar **Fase 0**: levantar el contenedor de PostgreSQL con `docker-compose.yml` y crear el esqueleto mínimo de FastAPI con el endpoint `/health`.
+
+## Día 2 — 11/12/2026 (Monorepo, ADRs y PostgreSQL en Docker)
+
+### Qué se logró hoy
+- Creé la estructura base del monorepo (`apps/api`, `apps/web`, `docs/adr`, `infra`) y redacté los dos primeros ADRs (monolito modular y PostgreSQL/Neon).
+- Configuré las variables de entorno (`.env.example` y `.env`) y el archivo `docker-compose.yml` con `postgres:16-alpine`, volumen persistente y `healthcheck`.
+- Levanté el contenedor de PostgreSQL en Docker a partir de mis variables de entorno, comprobé el estado `healthy` y probé consultas SQL desde `psql`.
+
+### Bloqueo resuelto
+- **Error:** `no configuration file provided: not found` al ejecutar `docker compose up -d db`.
+- **Causa y solución:** Ejecuté el comando desde `C:\Users\Yehi` en lugar de la raíz del proyecto; al moverme a `virtual-office-project`, Docker encontró `docker-compose.yml` y arrancó sin problema.
+
+### Conceptos clave del día
+- **ADR:** Registro breve de decisiones técnicas y sus compromisos (*trade-offs*).
+- **Imagen vs. Contenedor:** La imagen es el molde inmutable; el contenedor es la instancia corriendo.
+- **Volumen y Healthcheck:** El volumen evita perder los datos al apagar/recrear el contenedor; el healthcheck confirma que PostgreSQL ya acepta conexiones (`pg_isready`).

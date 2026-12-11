@@ -15,7 +15,7 @@ Aplicación web de oficina virtual 2D (inspirada en Gather y Kumospace) con capa
 - **Escalable y limpia:** Prioriza claridad estructural, separación de responsabilidades y mantenibilidad desde la Fase 0.
 
 ## 3. Stack tecnológico oficial
-- **Repositorio:** Monorepo (`backend/`, `frontend/`, `docs/`, `.github/`).
+- **Repositorio:** Monorepo (`apps/api/`, `apps/web/`, `docs/`, `.github/`).
 - **Backend y Datos:** Python, FastAPI, SQLAlchemy 2.0 (async), Alembic, Pydantic, WebSockets nativos, Pandas, NumPy, Scikit-Learn.
 - **Base de datos:** PostgreSQL (local en Docker Compose; nube en Neon o Supabase) organizada en 4 esquemas: `core`, `telemetry`, `analytics` y `ml`.
 - **Frontend:** React, Vite, TypeScript estricto, Tailwind CSS, Phaser.js + Tiled (mapa 2D), Excalidraw/tldraw (pizarra integrada).
