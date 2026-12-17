@@ -1,5 +1,6 @@
 .env
 .env*
+*.egg-info/
 
 __pycache__/
 *.py[cod]
@@ -9,4 +10,3 @@ venv/
 node_modules/
 dist/
 .pytest_cache/
-

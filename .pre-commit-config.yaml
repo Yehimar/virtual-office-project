@@ -1,0 +1,37 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      - id: detect-private-key
+      - id: mixed-line-ending
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^apps/api/.*\.py$
+      - id: ruff-format
+        files: ^apps/api/.*\.py$
+
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy (backend)
+        entry: cmd /c "cd /d apps\api && .venv\Scripts\mypy.exe src tests"
+        language: system
+        files: ^apps/api/(src|tests)/.*\.py$
+        pass_filenames: false
+
+      - id: eslint
+        name: eslint (frontend)
+        entry: cmd /c "cd /d apps\web && npx eslint --fix ."
+        language: system
+        files: ^apps/web/.*\.(ts|tsx)$
+        pass_filenames: false

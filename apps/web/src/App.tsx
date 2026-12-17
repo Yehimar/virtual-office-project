@@ -34,9 +34,38 @@ export default function App() {
     }
   }, [])
 
-  useEffect(() => {
-    checkHealth()
-  }, [checkHealth])
+ useEffect(() => {
+    let active = true
+
+    async function initialCheck() {
+      try {
+        const { data, error: apiError, response } = await api.GET('/health')
+        if (!active) return
+        setHttpStatus(response.status)
+
+        if (data) {
+          setHealth(data)
+        } else if (apiError && typeof apiError === 'object' && 'status' in apiError) {
+          setHealth(apiError as Health)
+        } else {
+          setHealth(null)
+          setError(`Error inesperado (HTTP ${response.status})`)
+        }
+      } catch (err) {
+        if (!active) return
+        setHealth(null)
+        setHttpStatus(null)
+        setError(err instanceof Error ? err.message : 'Error de red')
+      } finally {
+        if (active) setLoading(false)
+      }
+    }
+
+    void initialCheck()
+    return () => {
+      active = false
+    }
+  }, [])
 
   const ok = health?.database === 'ok'
 
